@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hosto - Web Hosting</title>
+  <link rel="stylesheet" href="./css/bootstrap.css" />
+  <style>
+    /* global */
+    body { font-family: 'Segoe UI', sans-serif; color: #555; }
+    a { text-decoration: none; }
+
+    /* top bar */
+    .top-bar { background: #222; color: #aaa; font-size: 12px; padding: 6px 0; }
+
+    /* navbar */
+    .navbar { background: #fff; border-bottom: 2px solid #eee; }
+    .navbar-brand { font-size: 26px; font-weight: 800; color: #222 !important; }
+    .navbar-brand span { color: #1abc9c; }
+    .nav-link { color: #444 !important; font-weight: 500; }
+    .nav-link:hover, .nav-link.active { color: #1abc9c !important; }
+
+   
+    .hero { background: linear-gradient(135deg, #4a4a4a 0%, #888 100%); min-height: 280px; position: relative; }
+    .hero .carousel-inner { min-height: 280px; }
+    .hero-slide { min-height: 280px; display: flex; align-items: center; justify-content: center; }
+    .hero h1 { color: #fff; font-size: 42px; font-weight: 800; }
+    .hero p { color: #ddd; font-size: 18px; }
+    .hero .btn-teal { background: #1abc9c; color: #fff; border: none; padding: 10px 30px; border-radius: 3px; font-size: 16px; }
+    .carousel-indicators [data-bs-target] { background-color: #1abc9c; }
+ 
+    .features-strip { background: #1abc9c; padding: 50px 0; }
+    .features-strip .feature-box { text-align: center; color: #fff; padding: 10px; }
+    .features-strip .icon-circle {
+      width: 70px; height: 70px; border: 2px solid rgba(255,255,255,0.6);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 15px; font-size: 28px;
+    }
+    .features-strip h4 { font-weight: 700; font-size: 18px; }
+    .features-strip p { font-size: 13px; opacity: 0.9; }
+ 
+    .pricing-section { padding: 70px 0; background: #fff; }
+    .pricing-section h2 { font-size: 32px; font-weight: 700; color: #333; }
+    .pricing-section h2 span { color: #1abc9c; }
+    .pricing-section p.sub { color: #999; font-size: 14px; }
+    .plan-card { border: 1px solid #e8e8e8; border-radius: 4px; overflow: hidden; transition: box-shadow .3s; }
+    .plan-card:hover { box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+    .plan-card .plan-header { background: #1abc9c; color: #fff; text-align: center; padding: 15px 10px; font-weight: 700; font-size: 15px; }
+    .plan-card .plan-price { background: #f9f9f9; text-align: center; padding: 20px 10px; border-bottom: 1px solid #eee; }
+    .plan-card .plan-price .dollar { font-size: 22px; font-weight: 700; color: #333; vertical-align: top; margin-top: 10px; display: inline-block; }
+    .plan-card .plan-price .amount { font-size: 52px; font-weight: 800; color: #333; line-height: 1; }
+    .plan-card .plan-price .cents { font-size: 22px; font-weight: 700; color: #333; vertical-align: top; margin-top: 10px; display: inline-block; }
+    .plan-card .plan-price .month { font-size: 13px; color: #999; display: block; }
+    .plan-card .plan-features { padding: 20px; list-style: none; margin: 0; }
+    .plan-card .plan-features li { padding: 6px 0; font-size: 13px; color: #555; border-bottom: 1px solid #f5f5f5; }
+    .plan-card .plan-features li::before { content: "✔ "; color: #1abc9c; font-weight: 700; }
+    .plan-card .plan-features li strong { color: #333; }
+    .plan-card .plan-btn { display: block; background: #1abc9c; color: #fff; text-align: center; padding: 14px; font-weight: 700; font-size: 14px; transition: background .2s; }
+    .plan-card .plan-btn:hover { background: #16a085; color: #fff; }
+ 
+    .key-features { padding: 70px 0; background: #f9f9f9; }
+    .key-features h2 { font-size: 32px; font-weight: 700; color: #333; }
+    .key-features h2 span { color: #1abc9c; }
+    .key-features p.sub { color: #999; font-size: 14px; }
+    .feature-item { background: #fff; border: 1px solid #eee; border-radius: 4px; padding: 20px; margin-bottom: 20px; min-height: 140px; position: relative; }
+    .feature-item h5 { font-weight: 700; color: #333; font-size: 15px; }
+    .feature-item p { font-size: 12px; color: #888; }
+    .feature-item .price-badge { position: absolute; top: 15px; right: 15px; background: #1abc9c; color: #fff; font-size: 11px; text-align: center; padding: 5px 8px; border-radius: 3px; line-height: 1.3; }
+    .feature-item .price-badge .big { font-size: 16px; font-weight: 700; }
+    .feature-item .btn-read { font-size: 12px; color: #1abc9c; border: 1px solid #1abc9c; padding: 4px 12px; border-radius: 3px; display: inline-block; margin-top: 5px; }
+    .feature-item .btn-read:hover { background: #1abc9c; color: #fff; }
+    /* image placeholder inside feature */
+    .feature-img { width: 80px; height: 55px; background: #e0f7f0; border-radius: 4px; float: right; margin-left: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+ 
+    .tech-logos { padding: 40px 0; background: #fff; border-top: 1px solid #eee; border-bottom: 1px solid #eee; }
+    .tech-logos .tech-item { text-align: center; font-size: 15px; font-weight: 700; color: #bbb; letter-spacing: 1px; }
+ 
+    footer { background: #2c2c2c; color: #aaa; padding: 50px 0 20px; }
+    footer h6 { color: #fff; font-weight: 700; margin-bottom: 18px; font-size: 14px; }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    footer ul li { margin-bottom: 8px; font-size: 13px; }
+    footer ul li a { color: #aaa; }
+    footer ul li a:hover { color: #1abc9c; }
+    footer p { font-size: 13px; }
+    footer .contact-info li { display: flex; align-items: flex-start; gap: 8px; }
+    footer .contact-info li span { color: #1abc9c; margin-top: 2px; }
+    .tag-badge { display: inline-block; background: #1abc9c; color: #fff; font-size: 11px; padding: 3px 10px; border-radius: 3px; margin: 3px 2px; }
+    .tag-badge.dark { background: #444; }
+    .footer-bottom { border-top: 1px solid #3a3a3a; margin-top: 30px; padding-top: 15px; font-size: 12px; color: #666; }
+    .footer-social a { color: #666; margin: 0 5px; font-size: 14px; }
+    .footer-social a:hover { color: #1abc9c; }
+  </style>
+</head>
+<body>
+ 
+<div class="top-bar d-none d-md-block">
+  <div class="container d-flex justify-content-between">
+    <span>🌐 owltemplates.com</span>
+    <span><a href="#" class="text-warning">PURCHASE</a></span>
+  </div>
+</div>
+
+ 
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">🌿 <span>H</span>OSTO</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Layouts</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Elements</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Portfolio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Blog</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Contact us</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+ 
+<div id="heroCarousel" class="carousel slide hero" data-bs-ride="carousel">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <div class="hero-slide text-center px-3">
+        <div>
+          <h1>Fast & Reliable Web Hosting</h1>
+          <p>Get started today with plans from just $4.45/month</p>
+          <a href="#pricing" class="btn btn-teal mt-2">See Plans</a>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <div class="hero-slide text-center px-3">
+        <div>
+          <h1>Super Fast Servers</h1>
+          <p>99.9% Uptime Guarantee — Your site is always online</p>
+          <a href="#pricing" class="btn btn-teal mt-2">Get Started</a>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <div class="hero-slide text-center px-3">
+        <div>
+          <h1>24/7 Customer Support</h1>
+          <p>Our team is here whenever you need us</p>
+          <a href="#" class="btn btn-teal mt-2">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+ 
+<section class="features-strip">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="feature-box">
+          <div class="icon-circle">💬</div>
+          <h4>Secure &amp; Reliable</h4>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean a mauris dui. Nam neque, sed blandit ante. Integer eget massa.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-box">
+          <div class="icon-circle">💬</div>
+          <h4>Quick &amp; Super Fast</h4>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean a mauris dui. Nam neque, sed blandit ante. Integer eget massa.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-box">
+          <div class="icon-circle">💬</div>
+          <h4>Customer Support</h4>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean a mauris dui. Nam neque, sed blandit ante. Integer eget massa.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="pricing-section" id="pricing">
+  <div class="container text-center">
+    <h2>Hosto <span>Plans</span> &amp; <span>Pricing</span></h2>
+    <p class="sub">Our Hosting plans in detail. choose the right plan for you!</p>
+    <div class="row mt-4 g-3">
+
+      <div class="col-md-3 col-sm-6">
+        <div class="plan-card">
+          <div class="plan-header">Web Hosting</div>
+          <div class="plan-price">
+            <span class="dollar">$</span><span class="amount">4</span><span class="cents">.45</span>
+            <span class="month">/month</span>
+          </div>
+          <ul class="plan-features">
+            <li><strong>10GB</strong> Storage Space</li>
+            <li><strong>15GB</strong> Bandwidth</li>
+            <li><strong>Unlimited</strong> FTP &amp; Email</li>
+            <li><strong>Free</strong> Domain</li>
+          </ul>
+          <a href="#" class="plan-btn">Sign Up Now</a>
+        </div>
+      </div>
+ 
+      <div class="col-md-3 col-sm-6">
+        <div class="plan-card">
+          <div class="plan-header">Reseller Hosting</div>
+          <div class="plan-price">
+            <span class="dollar">$</span><span class="amount">9</span><span class="cents">.45</span>
+            <span class="month">/month</span>
+          </div>
+          <ul class="plan-features">
+            <li><strong>10GB</strong> Storage Space</li>
+            <li><strong>15GB</strong> Bandwidth</li>
+            <li><strong>Unlimited</strong> FTP &amp; Email</li>
+            <li><strong>Free</strong> Domain</li>
+          </ul>
+          <a href="#" class="plan-btn">Sign Up Now</a>
+        </div>
+      </div>
+    
+      <div class="col-md-3 col-sm-6">
+        <div class="plan-card">
+          <div class="plan-header">VPS Hosting</div>
+          <div class="plan-price">
+            <span class="dollar">$</span><span class="amount">12</span><span class="cents">.45</span>
+            <span class="month">/month</span>
+          </div>
+          <ul class="plan-features">
+            <li><strong>10GB</strong> Storage Space</li>
+            <li><strong>15GB</strong> Bandwidth</li>
+            <li><strong>Unlimited</strong> FTP &amp; Email</li>
+            <li><strong>Free</strong> Domain</li>
+          </ul>
+          <a href="#" class="plan-btn">Sign Up Now</a>
+        </div>
+      </div>
+
+      <div class="col-md-3 col-sm-6">
+        <div class="plan-card">
+          <div class="plan-header">Domain Names</div>
+          <div class="plan-price">
+            <span class="dollar">$</span><span class="amount">14</span><span class="cents">.45</span>
+            <span class="month">/month</span>
+          </div>
+          <ul class="plan-features">
+            <li><strong>10GB</strong> Storage Space</li>
+            <li><strong>15GB</strong> Bandwidth</li>
+            <li><strong>Unlimited</strong> FTP &amp; Email</li>
+            <li><strong>Free</strong> Domain</li>
+          </ul>
+          <a href="#" class="plan-btn">Sign Up Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="key-features">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2>Key Features of <span>Hosto</span></h2>
+      <p class="sub">Our Hosting plans in detail. choose the right plan for you!</p>
+    </div>
+    <div class="row">
+
+      <div class="col-md-4">
+        <div class="feature-item">
+          <div class="price-badge">starting<br><span class="big">$1.99</span><br>/month</div>
+<img src="./imgs/OIP (1).jfif" style="width:80px; height:55px; border-radius:4px;" alt="Web Hosting">
+          <h5>Web Hosting</h5>
+          <p>Eiusmod tempor labore et dolore magna aliqua. Ulamin ad minin veniam.</p>
+          <a href="#" class="btn-read">Read more</a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-item">
+          <div class="price-badge">starting<br><span class="big">$1.99</span><br>/month</div>
+          <img src="./imgs/OIP (2).jfif" style="width:80px; height:55px; border-radius:4px;" alt="Web Hosting">
+          <h5>E-Commerce</h5>
+          <p>Eiusmod tempor labore et dolore magna aliqua. Ulamin ad minin veniam.</p>
+          <a href="#" class="btn-read">Read more</a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-item">
+          <div class="price-badge">starting<br><span class="big">$1.99</span><br>/month</div>
+        <img src="./imgs/OIP (3).jfif" style="width:80px; height:55px; border-radius:4px;" alt="Web Hosting">
+          <h5>Domains</h5>
+          <p>Eiusmod tempor labore et dolore magna aliqua. Ulamin ad minin veniam.</p>
+          <a href="#" class="btn-read">Read more</a>
+        </div>
+      </div>
+     
+      <div class="col-md-4">
+        <div class="feature-item">
+          <div class="price-badge">starting<br><span class="big">$1.99</span><br>/month</div>
+        <img src="./imgs/OIP (4).jfif" style="width:80px; height:55px; border-radius:4px;" alt="Web Hosting">
+          <h5>My Website</h5>
+          <p>Eiusmod tempor labore et dolore magna aliqua. Ulamin ad minin veniam.</p>
+          <a href="#" class="btn-read">Read more</a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-item">
+          <div class="price-badge">starting<br><span class="big">$1.99</span><br>/month</div>
+          <img src="./imgs/OIP (5).jfif" style="width:80px; height:55px; border-radius:4px;" alt="Web Hosting">
+          <h5>Servers</h5>
+          <p>Eiusmod tempor labore et dolore magna aliqua. Ulamin ad minin veniam.</p>
+          <a href="#" class="btn-read">Read more</a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-item">
+          <div class="price-badge">starting<br><span class="big">$1.99</span><br>/month</div>
+         <img src="./imgs/OIP (6).jfif" style="width:80px; height:55px; border-radius:4px;" alt="Web Hosting">
+          <h5>MyWebsite Personal</h5>
+          <p>Eiusmod tempor labore et dolore magna aliqua. Ulamin ad minin veniam.</p>
+          <a href="#" class="btn-read">Read more</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="tech-logos">
+  <div class="container">
+    <div class="row text-center align-items-center">
+      <div class="col tech-item">jQuery</div>
+      <div class="col tech-item">JAVA</div>
+      <div class="col tech-item">HTML</div>
+      <div class="col tech-item">Chrome</div>
+      <div class="col tech-item">R</div>
+      <div class="col tech-item">MySQL</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row">
+   
+      <div class="col-md-3 mb-4">
+        <h6>About Us</h6>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam nonummy nibh eui.</p>
+        <ul class="contact-info">
+          <li><span>📍</span> 3301 Emirate Melbourne, Little Lonsdale St</li>
+          <li><span>📞</span> +1 234 123-4567</li>
+          <li><span>✉️</span> <a href="mailto:info@owltemplates.com">info@owltemplates.com</a></li>
+        </ul>
+      </div>
+      <!-- Navigation -->
+      <div class="col-md-2 mb-4">
+        <h6>Navigation</h6>
+        <ul>
+          <li><a href="#">Web Hosting</a></li>
+          <li><a href="#">Reseller Hosting</a></li>
+          <li><a href="#">Features</a></li>
+          <li><a href="#">VPS Hosting</a></li>
+          <li><a href="#">Dedicated Servers</a></li>
+          <li><a href="#">Domain Registration</a></li>
+        </ul>
+      </div>
+      <!-- Useful Links -->
+      <div class="col-md-2 mb-4">
+        <h6>Useful Links</h6>
+        <ul>
+          <li><a href="#">Proin gravida nibh vel</a></li>
+          <li><a href="#">Velit auctor aliquet venen</a></li>
+          <li><a href="#">Aenean sollicitudin</a></li>
+          <li><a href="#">Lorem quis bibendum</a></li>
+          <li><a href="#">Lorem Ipsum Dolor</a></li>
+          <li><a href="#">Dolor sit Amet</a></li>
+        </ul>
+      </div>
+      <!-- Recent Posts -->
+      <div class="col-md-2 mb-4">
+        <h6>Recent Posts</h6>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Works</a></li>
+          <li><a href="#">Contacts</a></li>
+        </ul>
+      </div>
+      <!-- Tags -->
+      <div class="col-md-3 mb-4">
+        <h6>Tags</h6>
+        <span class="tag-badge">Business</span>
+        <span class="tag-badge">Corporate</span>
+        <span class="tag-badge">Portfolio</span>
+        <span class="tag-badge">Work</span>
+        <span class="tag-badge dark">Clean</span>
+        <span class="tag-badge dark">Template</span>
+        <span class="tag-badge dark">Wordpress</span>
+        <span class="tag-badge dark">Joomla</span>
+        <span class="tag-badge dark">Drupal</span>
+        <span class="tag-badge dark">Grow</span>
+      </div>
+    </div>
+    <!-- Footer Bottom -->
+    <div class="footer-bottom d-flex justify-content-between align-items-center flex-wrap">
+      <span>© Hosto 2012 <a href="#" style="color:#666">Privacy Policy</a></span>
+      <div class="footer-social">
+        <a href="#">f</a>
+        <a href="#">t</a>
+        <a href="#">in</a>
+        <a href="#">yt</a>
+        <a href="#">rss</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="./js/jquery-1.9.0.min.js"></script>
+<script src="./js/popper.min.js"></script>
+<script src="./js/bootstrap.js"></script>
+</body>
+</html>
